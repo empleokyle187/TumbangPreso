@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tumbang Preso 🎯</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #fef3c7;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    #gameArea {
+      position: relative;
+      width: 600px;
+      height: 300px;
+      margin: 20px auto;
+      background-color: #d1fae5;
+      border: 2px solid #065f46;
+      overflow: hidden;
+    }
+
+    #can {
+      position: absolute;
+      width: 50px;
+      height: 80px;
+      background-color: #6b7280;
+      bottom: 20px;
+      left: 500px;
+      border-radius: 10px;
+    }
+
+    #slipper {
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      background-color: #f59e0b;
+      bottom: 20px;
+      left: 50px;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #10b981;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #059669;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tumbang Preso 🎯</h1>
+  <div id="gameArea">
+    <div id="can"></div>
+    <div id="slipper"></div>
+  </div>
+  <button onclick="throwSlipper()">Throw Slipper</button>
+
+  <script>
+    function throwSlipper() {
+      const slipper = document.getElementById("slipper");
+      const can = document.getElementById("can");
+
+      let position = 50;
+      const interval = setInterval(() => {
+        position += 5;
+        slipper.style.left = position + "px";
+
+        const slipperRect = slipper.getBoundingClientRect();
+        const canRect = can.getBoundingClientRect();
+
+        if (
+          slipperRect.right >= canRect.left &&
+          slipperRect.left <= canRect.right &&
+          slipperRect.bottom >= canRect.top &&
+          slipperRect.top <= canRect.bottom
+        ) {
+          can.style.backgroundColor = "#ef4444";
+          clearInterval(interval);
+          alert("Nice shot! You knocked down the can!");
+        }
+
+        if (position > 600) {
+          clearInterval(interval);
+        }
+      }, 30);
+    }
+  </script>
+</body>
+</html>
